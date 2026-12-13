@@ -1,0 +1,29 @@
+:root {
+  --bg: #f3efe6; --ink: #1c1915; --muted: #5f594e; --line: #e3dacd; --card: #fffdf8;
+  --teal: #0f6e56; --teal-soft: #e6f4ef; --shadow: 0 1px 2px rgba(28, 25, 21, 0.05), 0 16px 40px rgba(28, 25, 21, 0.05);
+  --serif: "Source Serif 4", Georgia, serif; --sans: "Figtree", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.5; }
+a { color: var(--teal); }
+.top, main, .foot { width: min(900px, calc(100% - 32px)); margin-inline: auto; }
+.top { padding: 40px 0 8px; }
+.eyebrow { margin: 0 0 8px; color: var(--teal); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; }
+h1, h2 { font-family: var(--serif); letter-spacing: -0.02em; }
+h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; }
+h2 { margin: 0 0 6px; font-size: 1.35rem; }
+.lede { margin: 0; }
+.card, .group { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; margin-top: 14px; }
+label { display: grid; gap: 6px; font-weight: 650; color: var(--muted); font-size: 0.85rem; }
+textarea, button { font: inherit; border-radius: 10px; border: 1px solid #d9d0c3; }
+textarea { width: 100%; padding: 10px; min-height: 220px; background: #1c1915; color: #f3efe6; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+button { background: white; padding: 8px 12px; min-height: 42px; cursor: pointer; }
+button.primary { background: var(--ink); color: #fffdf8; border-color: var(--ink); }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.note, .foot, .sig { color: var(--muted); }
+.count { font-variant-numeric: tabular-nums; color: var(--teal); font-weight: 700; }
+.say { background: var(--teal-soft); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+.sig { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; word-break: break-word; }
+.foot { padding: 10px 0 40px; }
+.foot p { margin: 6px 0; }

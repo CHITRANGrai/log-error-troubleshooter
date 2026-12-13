@@ -1,0 +1,29 @@
+2026-12-13T09:01:12Z INFO healthcheck ok path=/health status=200
+2026-12-13T09:14:02Z ERROR nginx upstream timed out (110: Connection timed out) while reading response header from upstream, client: 203.0.113.10, upstream: 10.0.0.12:8080, request: GET /api/tickets
+2026-12-13T09:14:09Z ERROR nginx upstream timed out (110: Connection timed out) while reading response header from upstream, client: 203.0.113.24, upstream: 10.0.0.12:8080, request: GET /api/tickets
+2026-12-13T09:14:18Z ERROR nginx upstream timed out (110: Connection timed out) while reading response header from upstream, client: 198.51.100.8, upstream: 10.0.0.12:8080, request: GET /api/tickets
+2026-12-13T09:15:01Z ERROR nginx upstream timed out (110: Connection timed out) while reading response header from upstream, client: 203.0.113.10, upstream: 10.0.0.14:8080, request: GET /api/tickets
+2026-12-13T09:16:22Z ERROR app ECONNREFUSED 10.0.0.20:6379
+2026-12-13T09:16:24Z ERROR app ECONNREFUSED 10.0.0.20:6379
+2026-12-13T09:16:31Z ERROR app ECONNREFUSED 10.0.0.20:6379
+2026-12-13T09:17:02Z ERROR app ENOSPC: no space left on device, write /var/log/app/events.log
+2026-12-13T09:17:06Z ERROR app ENOSPC: no space left on device, write /var/log/app/events.log
+2026-12-13T09:17:11Z ERROR app ENOSPC: no space left on device, write /var/log/app/events.log
+2026-12-13T09:18:02Z ERROR api HTTP/1.1 401 response for token ending 4821 on GET /v1/accounts
+2026-12-13T09:18:05Z ERROR api HTTP/1.1 401 response for token ending 9033 on GET /v1/accounts
+2026-12-13T09:18:09Z ERROR api HTTP/1.1 401 response for token ending 1104 on GET /v1/accounts
+2026-12-13T09:18:40Z ERROR db deadlock detected on tickets update, process 4421
+2026-12-13T09:18:44Z ERROR db deadlock detected on tickets update, process 4428
+2026-12-13T09:19:12Z ERROR api 429 Too Many Requests for account northwind, limit 100 per minute
+2026-12-13T09:19:13Z ERROR api 429 Too Many Requests for account northwind, limit 100 per minute
+2026-12-13T09:19:16Z ERROR api 429 Too Many Requests for account harbor, limit 100 per minute
+2026-12-13T09:20:01Z ERROR node EADDRINUSE :::3000
+2026-12-13T09:20:04Z ERROR node EADDRINUSE :::3000
+2026-12-13T09:21:18Z ERROR tls certificate has expired for desk.example.com
+2026-12-13T09:22:10Z INFO healthcheck ok path=/health status=200
+Traceback (most recent call last):
+  File "/app/worker.py", line 40, in handle
+    import reportlab
+ModuleNotFoundError: No module named 'reportlab'
+2026-12-13T09:24:01Z ERROR nginx upstream timed out (110: Connection timed out) while reading response header from upstream, client: 203.0.113.50, upstream: 10.0.0.12:8080, request: GET /api/tickets
+2026-12-13T09:25:00Z INFO healthcheck ok path=/health status=200
