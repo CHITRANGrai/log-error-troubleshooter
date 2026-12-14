@@ -111,12 +111,59 @@ function render(report) {
   const mount = document.querySelector("#report");
   mount.replaceChildren();
   const matched = report.groups.reduce((sum, group) => sum + group.count, 0);
+  const kpis = el("div", "kpis");
+  [
+    ["Records", report.records],
+    ["Error lines", matched],
+    ["Info skipped", report.noise],
+    ["Groups", report.groups.length],
+  ].forEach(([label, value]) => {
+    const card = el("div", "kpi");
+    card.append(el("span", "note", label), el("b", null, String(value)));
+    kpis.append(card);
+  });
   const summary = el("section", "card");
-  summary.append(el("h2", null, `${report.groups.length} groups`));
-  summary.append(el("p", null, `${report.records} records. ${matched} matched an error. ${report.noise} info lines skipped. Times, IP addresses, and long numbers were removed before grouping, so retries collapse. Names stay, which is why two accounts that hit a limit stay two groups.`));
-  mount.append(summary);
-  report.groups.forEach((group) => {
+  summary.append(el("h2", null, "Groups by size"));
+  summary.append(el("p", null, "Times, IP addresses, and long numbers are removed before grouping, so retries collapse. Names stay, which is why two accounts that hit a limit stay two groups. Click a bar to open that group."));
+  const max = Math.max(1, ...report.groups.map((group) => group.count));
+  const bars = el("div", "bars");
+  report.groups.forEach((group, index) => {
+    const button = el("button", "bar-btn");
+    button.type = "button";
+    const track = el("span", "track");
+    const fill = el("span", "fill");
+    fill.style.width = `${(group.count / max) * 100}%`;
+    track.append(fill);
+    button.append(el("span", null, group.rule[2]), track, el("span", "count", String(group.count)));
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".bar-btn").forEach((node) => node.setAttribute("aria-pressed", node === button ? "true" : "false"));
+      document.querySelectorAll(".group").forEach((node, groupIndex) => node.classList.toggle("active", groupIndex === index));
+      document.getElementById(`group-${index}`).scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    bars.append(button);
+  });
+  const mix = el("div", "mix");
+  const err = el("span", "err");
+  const info = el("span", "info");
+  const total = Math.max(1, report.records);
+  err.style.flex = String(matched);
+  info.style.flex = String(report.noise);
+  err.style.width = `${(matched / total) * 100}%`;
+  info.style.width = `${(report.noise / total) * 100}%`;
+  mix.append(err, info);
+  const legend = el("div", "legend");
+  const errKey = el("span", null, `${matched} error lines`);
+  const infoKey = el("span", null, `${report.noise} info lines`);
+  errKey.prepend(el("i", "swatch"));
+  infoKey.prepend(el("i", "swatch"));
+  errKey.querySelector(".swatch").style.background = "var(--rose)";
+  infoKey.querySelector(".swatch").style.background = "#c8bfb2";
+  legend.append(errKey, infoKey);
+  summary.append(bars, mix, legend);
+  mount.append(kpis, summary);
+  report.groups.forEach((group, index) => {
     const card = el("article", "group");
+    card.id = `group-${index}`;
     card.append(el("h2", null, group.rule[2]));
     card.append(el("p", "count", `${group.count} ${group.count === 1 ? "line" : "lines"}`));
     card.append(el("p", "sig", group.signature));
@@ -174,3 +221,5 @@ const related = document.querySelector("#related");
   link.href = href;
   related.append(link);
 });
+
+document.querySelector("#sample").click();
